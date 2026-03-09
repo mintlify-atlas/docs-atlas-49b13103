@@ -1,0 +1,110 @@
+{
+  "projectType": "framework",
+  "projectName": "Superpowers",
+  "projectDescription": "An agentic skills framework and software development methodology for coding agents with test-driven development, systematic debugging, and collaborative workflows.",
+  "theme": "aspen",
+  "primaryColor": "#242b2c",
+  "lightColor": "#040404",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Installation",
+            "pages": [
+              "installation/claude-code",
+              "installation/cursor",
+              "installation/codex",
+              "installation/opencode"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/overview",
+              "concepts/workflow",
+              "concepts/philosophy"
+            ]
+          },
+          {
+            "group": "Skills Library",
+            "pages": [
+              "skills/overview",
+              "skills/brainstorming",
+              "skills/test-driven-development",
+              "skills/systematic-debugging",
+              "skills/writing-plans",
+              "skills/executing-plans",
+              "skills/subagent-driven-development",
+              "skills/using-git-worktrees",
+              "skills/requesting-code-review",
+              "skills/receiving-code-review",
+              "skills/finishing-a-development-branch",
+              "skills/verification-before-completion",
+              "skills/dispatching-parallel-agents"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/creating-skills",
+              "development/testing-skills",
+              "development/contributing"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "development/architecture",
+              "development/hooks-system",
+              "development/plugin-system"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Test-Driven Development workflow enforcement",
+    "Systematic debugging with root-cause tracing",
+    "Brainstorming and design refinement before implementation",
+    "Subagent-driven development with parallel task execution",
+    "Git worktree integration for isolated development branches",
+    "Two-stage code review (spec compliance and code quality)",
+    "Composable skills library with automatic triggering",
+    "Cross-platform support (Claude Code, Cursor, Codex, OpenCode)"
+  ],
+  "publicApiSurface": [
+    "brainstorming",
+    "test-driven-development",
+    "systematic-debugging",
+    "writing-plans",
+    "executing-plans",
+    "subagent-driven-development",
+    "using-git-worktrees",
+    "requesting-code-review",
+    "receiving-code-review",
+    "finishing-a-development-branch",
+    "verification-before-completion",
+    "dispatching-parallel-agents",
+    "writing-skills",
+    "using-superpowers",
+    "/brainstorm",
+    "/write-plan",
+    "/execute-plan"
+  ]
+}
