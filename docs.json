@@ -56,6 +56,7 @@
             "group": "Skills Library",
             "pages": [
               "skills/overview",
+              "skills/using-superpowers",
               "skills/brainstorming",
               "skills/test-driven-development",
               "skills/systematic-debugging",
@@ -67,7 +68,8 @@
               "skills/receiving-code-review",
               "skills/finishing-a-development-branch",
               "skills/verification-before-completion",
-              "skills/dispatching-parallel-agents"
+              "skills/dispatching-parallel-agents",
+              "skills/writing-skills"
             ]
           }
         ]
