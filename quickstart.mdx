@@ -1,80 +1,272 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Get up and running with Superpowers in 5 minutes"
 ---
 
-## Get started in three steps
+# Quickstart Guide
 
-Get your documentation site running locally and make your first customization.
+Get your coding agent powered up with systematic workflows in just a few steps.
 
-### Step 1: Set up your local environment
+## Installation
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+Superpowers installs differently depending on your platform. Choose your coding agent:
 
-### Step 2: Deploy your changes
+<Steps>
+  <Step title="Choose Your Platform">
+    <CardGroup cols={2}>
+      <Card title="Claude Code" icon="claude" href="/installation/claude-code">
+        Install via plugin marketplace
+      </Card>
+      <Card title="Cursor" icon="cursor" href="/installation/cursor">
+        Install via plugin marketplace
+      </Card>
+      <Card title="Codex" icon="code" href="/installation/codex">
+        Manual installation via git clone
+      </Card>
+      <Card title="OpenCode" icon="terminal" href="/installation/opencode">
+        Manual installation via git clone
+      </Card>
+    </CardGroup>
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+  <Step title="Install the Plugin">
+    Follow the platform-specific installation instructions:
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    <CodeGroup>
+      ```bash Claude Code
+      # Register the marketplace
+      /plugin marketplace add obra/superpowers-marketplace
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+      # Install Superpowers
+      /plugin install superpowers@superpowers-marketplace
+      ```
 
-### Step 3: Go live
+      ```text Cursor
+      # Install from marketplace
+      /plugin-add superpowers
+      ```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+      ```bash Codex
+      # Clone the repository
+      git clone https://github.com/obra/superpowers.git ~/.codex/superpowers
 
-## Next steps
+      # Create skills symlink
+      mkdir -p ~/.agents/skills
+      ln -s ~/.codex/superpowers/skills ~/.agents/skills/superpowers
 
-Now that you have your docs running, explore these key features:
+      # Restart Codex
+      ```
+
+      ```bash OpenCode
+      # Clone the repository
+      git clone https://github.com/obra/superpowers.git ~/.config/opencode/superpowers
+
+      # Create plugin symlink
+      mkdir -p ~/.config/opencode/plugins
+      ln -s ~/.config/opencode/superpowers/.opencode/plugins/superpowers.js ~/.config/opencode/plugins/superpowers.js
+
+      # Create skills symlink
+      mkdir -p ~/.config/opencode/skills
+      ln -s ~/.config/opencode/superpowers/skills ~/.config/opencode/skills/superpowers
+
+      # Restart OpenCode
+      ```
+    </CodeGroup>
+
+    <Note>
+    For detailed platform-specific instructions, see the [Installation](/installation/claude-code) pages.
+    </Note>
+  </Step>
+
+  <Step title="Verify Installation">
+    Start a new session and verify Superpowers is loaded:
+
+    ```text
+    Do you have superpowers?
+    ```
+
+    Your agent should confirm that Superpowers is active and ready to use.
+
+    <Tip>
+    Superpowers activates automatically based on context. You don't need special commands — just start working!
+    </Tip>
+  </Step>
+</Steps>
+
+## Your First Workflow
+
+Let's build a simple feature using Superpowers to see the workflow in action.
+
+<Steps>
+  <Step title="Start with an Idea">
+    Tell your agent what you want to build:
+
+    ```text
+    Let's build a simple todo list app
+    ```
+
+    **What happens:** The **brainstorming** skill activates automatically. Instead of jumping into code, your agent will:
+    - Ask clarifying questions about your requirements
+    - Explore your project context
+    - Propose 2-3 different approaches with trade-offs
+    - Present a design for your approval
+
+    <Info>
+    The brainstorming skill prevents wasted work by ensuring you and your agent are aligned before any code is written.
+    </Info>
+  </Step>
+
+  <Step title="Review and Approve the Design">
+    Your agent will present the design in digestible sections:
+
+    ```markdown
+    ## Architecture
+    We'll use vanilla JavaScript with a simple store pattern...
+
+    ## Components
+    - TodoInput: Handles new todo creation
+    - TodoList: Renders the todo items
+    - TodoItem: Individual todo with complete/delete actions
+
+    ## Data Model
+    interface Todo {
+      id: string;
+      text: string;
+      completed: boolean;
+    }
+
+    Does this look right so far?
+    ```
+
+    After you approve, the design gets saved to `docs/plans/YYYY-MM-DD-todo-app-design.md` and committed.
+  </Step>
+
+  <Step title="Review the Implementation Plan">
+    The **writing-plans** skill automatically creates a detailed implementation plan:
+
+    ```markdown
+    ## Task 1: Set up project structure
+    - Create index.html, main.js, styles.css
+    - Verify: Files exist and are empty
+    - Time: 2 minutes
+
+    ## Task 2: Write TodoItem tests
+    - Test: Creating a todo item
+    - Test: Toggling completion
+    - Test: Deleting a todo
+    - Verify: Tests fail (no implementation yet)
+    - Time: 3 minutes
+
+    ## Task 3: Implement TodoItem
+    - Write minimal code to pass tests
+    - Verify: All TodoItem tests pass
+    - Time: 4 minutes
+    ...
+    ```
+
+    Each task is bite-sized (2-5 minutes) with clear verification steps.
+  </Step>
+
+  <Step title="Execute with TDD">
+    As implementation begins, **test-driven-development** enforces the RED-GREEN-REFACTOR cycle:
+
+    1. **RED**: Write a failing test first
+    2. **Verify**: Run tests to confirm it fails
+    3. **GREEN**: Write minimal code to pass
+    4. **Verify**: Run tests to confirm it passes
+    5. **Commit**: Save progress
+
+    <Warning>
+    If you write code before the test, TDD requires you to delete it and start over. This ensures tests actually validate behavior.
+    </Warning>
+  </Step>
+
+  <Step title="Review and Finish">
+    Between tasks, **requesting-code-review** validates:
+    - Spec compliance (does it match the plan?)
+    - Code quality (is it maintainable?)
+    - Test coverage (are tests meaningful?)
+
+    When all tasks complete, **finishing-a-development-branch** helps you:
+    - Run final test verification
+    - Choose merge strategy (merge, PR, keep branch, discard)
+    - Clean up worktrees
+  </Step>
+</Steps>
+
+## What Just Happened?
+
+You experienced the core Superpowers workflow:
+
+1. **brainstorming** — Design before code
+2. **writing-plans** — Break work into tasks
+3. **test-driven-development** — Tests first, always
+4. **requesting-code-review** — Validate as you go
+5. **finishing-a-development-branch** — Clean completion
+
+All of this happened **automatically** based on context. No special commands required.
+
+## Next Steps
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Core Concepts" icon="book" href="/concepts/overview">
+    Understand how Superpowers workflows enforce best practices
+  </Card>
+  <Card title="Skills Library" icon="layer-group" href="/skills/overview">
+    Explore all available skills and when they activate
+  </Card>
+  <Card title="Test-Driven Development" icon="flask" href="/skills/test-driven-development">
+    Deep dive into the RED-GREEN-REFACTOR cycle
+  </Card>
+  <Card title="Systematic Debugging" icon="bug" href="/skills/systematic-debugging">
+    Learn the 4-phase root cause analysis process
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Common Questions
+
+<AccordionGroup>
+  <Accordion title="Do I need to manually invoke skills?">
+    No! Skills activate automatically based on context. For example, if you say "let's build a feature", the brainstorming skill activates. If you say "fix this bug", systematic-debugging activates.
+
+    The agent checks for relevant skills before every action.
+  </Accordion>
+
+  <Accordion title="Can I skip TDD for simple changes?">
+    Superpowers enforces TDD for all production code — no exceptions. "Simple" changes are where untested assumptions cause the most problems.
+
+    If you're prototyping or generating throwaway code, discuss with your agent first.
+  </Accordion>
+
+  <Accordion title="What if I disagree with a skill's workflow?">
+    Skills are designed to prevent common mistakes and enforce proven practices. If a workflow feels unnecessary, that's often a sign it's most needed.
+
+    However, you can always discuss concerns with your agent. Some skills are rigid (TDD, debugging), others are flexible (patterns).
+  </Accordion>
+
+  <Accordion title="How do I update Superpowers?">
+    **Claude Code / Cursor:**
+    ```bash
+    /plugin update superpowers
+    ```
+
+    **Codex / OpenCode:**
+    ```bash
+    cd ~/.codex/superpowers  # or ~/.config/opencode/superpowers
+    git pull
+    ```
+
+    Skills update automatically through the symlink.
+  </Accordion>
+</AccordionGroup>
+
+## Get Help
+
+<CardGroup cols={2}>
+  <Card title="GitHub Issues" icon="github" href="https://github.com/obra/superpowers/issues" horizontal>
+    Report bugs or request features
+  </Card>
+  <Card title="Read the Blog" icon="newspaper" href="https://blog.fsck.com/2025/10/09/superpowers/" horizontal>
+    Learn about the philosophy behind Superpowers
+  </Card>
+</CardGroup>
